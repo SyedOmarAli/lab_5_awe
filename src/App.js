@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
-
+import { useState } from "react";
+import Signup from "./components/Signup";
+import Counter from "./components/Counter";
+import "./App.css";
 function App() {
+  const [selectedContact, setSelectedContact] = useState("");
+  const contacts = [
+    "Ali",
+    "Ahmed",
+    "Omar",
+    "Hamza",
+    "Usman",
+    "Hassan"
+  ];
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <div className="sidebar">
+        <h2>Contacts</h2>
+        {contacts.map((contact, index) => (
+          <div
+            className="contact"
+            key={index}
+            onClick={() => setSelectedContact(contact)}
+          >
+            {contact}
+          </div>
+        ))}
+      </div>
+      <div className="main-content">
+        <h1>Welcome to My Application</h1>
+        {selectedContact && (
+          <h3>Selected Contact: {selectedContact}</h3>
+        )}
+        <Signup />
+        <Counter />
+      </div>
     </div>
   );
 }
-
 export default App;
